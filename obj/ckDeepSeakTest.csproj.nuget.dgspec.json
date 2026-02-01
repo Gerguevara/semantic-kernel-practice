@@ -59,6 +59,10 @@
             "Microsoft.SemanticKernel": {
               "target": "Package",
               "version": "[1.70.0, )"
+            },
+            "Microsoft.SemanticKernel.Plugins.Core": {
+              "target": "Package",
+              "version": "[1.70.0-preview, )"
             }
           },
           "imports": [

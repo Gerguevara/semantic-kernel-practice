@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.SemanticKernel;
+using Microsoft.SemanticKernel.Plugins.Core;
 
 // Build configuration for a console app, including user-secrets.
 var configuration = new ConfigurationBuilder()
@@ -26,28 +27,10 @@ if (string.IsNullOrWhiteSpace(deploymentName) ||
 var kernelBuilder = Kernel.CreateBuilder();
 kernelBuilder.AddAzureOpenAIChatCompletion(deploymentName, endpoint, apiKey);
 
+// Add the TimePlugin to the kernel
+kernelBuilder.Plugins.AddFromType<TimePlugin>();
+
 var kernel = kernelBuilder.Build();
 
-Console.WriteLine("Kernel with Azure OpenAI Chat Completion service has been created.");
-Console.WriteLine("How can I assist you today?");
-
-var prompt = Console.ReadLine();
-
-if (string.IsNullOrWhiteSpace(prompt))
-{
-    Console.WriteLine("Prompt vacío. Intenta de nuevo.");
-    return;
-}
-
-Console.WriteLine("Response from Azure OpenAI Chat Completion (streaming):");
-
-// no streaming response
-//var response = await kernel.InvokePromptAsync(prompt);
-
-// Invoke the prompt with streaming response
-await foreach (var chunk in kernel.InvokePromptStreamingAsync(prompt))
-{
-    Console.Write(chunk);
-}
-
-Console.WriteLine();
+var currentDay = await kernel.InvokeAsync(nameof(TimePlugin), "DayOfWeek");
+Console.WriteLine(currentDay);
