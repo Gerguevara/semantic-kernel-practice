@@ -35,27 +35,3 @@ var kernel = kernelBuilder.Build();
 Console.WriteLine("What to you want to summarize?");
 var input = Console.ReadLine() ?? string.Empty;
 
-// Usamos KernelArguments para pasar el input
-var arguments = new KernelArguments { ["input"] = input };
-var summaryPlugin = kernel.Plugins["ConversationSummaryPlugin"];
-// Invocación usando el nombre que definimos arriba
-var summaryTask = kernel.InvokeAsync(summaryPlugin["SummarizeConversation"], arguments);
-var topicsTask = kernel.InvokeAsync(summaryPlugin["GetConversationTopics"], arguments);
-var actionItemsTask = kernel.InvokeAsync(summaryPlugin["GetConversationActionItems"], arguments);
-
-var results = await Task.WhenAll(summaryTask, topicsTask, actionItemsTask);
-
-// Extraemos el valor de FunctionResult
-var summary = results[0].GetValue<string>();
-var topics = results[1].GetValue<string>();
-var actionItems = results[2].GetValue<string>();
-
-Console.WriteLine("===============================");
-Console.WriteLine("Summary:");
-Console.WriteLine(summary);
-Console.WriteLine("===============================");
-Console.WriteLine("Topics:");
-Console.WriteLine(topics);
-Console.WriteLine("===============================");
-Console.WriteLine("Action items:");
-Console.WriteLine(actionItems);
