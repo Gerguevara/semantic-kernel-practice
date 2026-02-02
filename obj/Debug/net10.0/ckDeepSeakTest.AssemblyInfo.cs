@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ckDeepSeakTest")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+20f28adacc9e86e6dfa3186afc881f630cf9fedd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f5a5a20a020aebe0d8fef1b9cd0406aa6526759c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ckDeepSeakTest")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ckDeepSeakTest")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
