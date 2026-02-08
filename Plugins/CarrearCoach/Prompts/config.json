@@ -1,0 +1,18 @@
+{
+    "$schema": 1,
+    "type": "completion",
+    "description": "Recommends career paths to the user based on their current skills",
+    "execution_settings": {
+        "default": {
+            "max_tokens": 500,
+            "temperature": 0
+        }
+    },
+    "input_variables": [
+        {
+            "name": "careerFocus",
+            "description": "User's current career",
+            "required": true
+        }
+    ]
+}

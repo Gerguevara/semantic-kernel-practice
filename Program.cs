@@ -28,20 +28,13 @@ var kernelBuilder = Kernel.CreateBuilder();
 kernelBuilder.AddAzureOpenAIChatCompletion(deploymentName, endpoint, apiKey);
 
 var kernel = kernelBuilder.Build();
+// Create the plugin from the prompt directory
+var plugin = kernel.CreatePluginFromPromptDirectory("Plugins/CarrearCoach");
 
-Console.WriteLine("Tell me about your career goals:");
-var careerHistory = Console.ReadLine() ?? string.Empty;
+Console.WriteLine("Tell me about your career role:");
+var careerRole = Console.ReadLine() ?? string.Empty;
 
-string prompt = @"This is some information about the user's background:
-{{$careerHistory}}
-
-Given this user's background, provide a list of relevant career choices.";
-
-var result = await kernel.InvokePromptAsync(
-    prompt,
-    new(){{ "careerHistory" , careerHistory} }
-);
-
-var output = result.GetValue<string>() ?? string.Empty;
-Console.WriteLine("Career Advice:");
-Console.WriteLine(output);
+// Invoke the plugin
+var arguments = new KernelArguments { ["careerFocus"] = careerRole };
+var result = await kernel.InvokeAsync(plugin["Prompts"], arguments);
+Console.WriteLine(result);
